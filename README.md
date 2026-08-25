@@ -44,7 +44,7 @@ segment_standard_modern.csv       # Cluster 1 segment (Standard Modern Flats)
 ### Prerequisites
 
 ```bash
-pip install pandas numpy scikit-learn statsmodels matplotlib seaborn openpyxl jupyter
+pip install -r requirements.txt
 ```
 
 ### Run the notebook
