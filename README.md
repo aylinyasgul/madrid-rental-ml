@@ -68,7 +68,64 @@ Run all cells in order. The notebook is fully self-contained — Phase 2 reads f
 
 ### Phase 2 — Linear Regression (Cluster 2: Premium Spacious)
 
-- Features selected via RFECV with cross-validation
-- Backward elimination applied with statsmodels OLS
-- Model evaluated on a held-out validation set
-- Key predictors: area (m²), floor, district, number of bedrooms
+Features were selected with RFECV, then reduced further by backward elimination on p-values
+(`Duplex` removed at p = 0.123, `Penthouse` at p = 0.086).
+
+**Final OLS model** — 388 observations:
+
+| Metric | Value |
+|---|:---:|
+| R² | 0.732 |
+| Adjusted R² | 0.726 |
+| F-statistic | 129.3 (p ≈ 2.1e-103) |
+
+**Held-out test performance:**
+
+| Metric | Train | Test |
+|---|:---:|:---:|
+| MAE | €397 | €492 |
+| RMSE | €544 | €679 |
+| MAPE | 17.0% | 20.2% |
+
+**Coefficients** (all significant at p < 0.01):
+
+| Variable | Effect on monthly rent |
+|---|---|
+| Size (m²) | **+€732 per additional standardised unit** — by far the dominant driver |
+| District: Salamanca | +€344 |
+| District: Chamartín | +€269 |
+| District: Chamberí | +€205 |
+| District: Retiro | +€185 |
+| District: Centro | +€173 |
+| District: Tetuán | +€144 |
+| District: Moncloa | +€91 |
+
+---
+
+## Business Recommendations
+
+1. **Price premium properties on size first, district second.** Size dominates every other
+   variable in the model; district adds a meaningful but secondary premium.
+2. **The district premium is steep and ranked.** Salamanca commands roughly €344/month more than
+   the baseline district, nearly four times Moncloa's premium — useful for both listing
+   valuation and acquisition decisions.
+3. **Expect ~20% error on any individual premium listing.** The model is suitable for portfolio-
+   level valuation and sanity-checking asking prices, not for pricing a single property precisely.
+4. **Model each segment separately.** The segmentation step exists because one price model across
+   the whole market would be dominated by the large mid-range cluster and would systematically
+   misprice premium stock.
+
+---
+
+## Limitations
+
+- **Advertised asking prices, not transacted rents** — listings data overstates what tenants
+  actually pay.
+- **R² = 0.73 with 20% test MAPE** means roughly a quarter of price variation is unexplained.
+  Condition, renovation quality, exact street, and building age are not in the data.
+- **A single cross-sectional snapshot** — no time dimension, so the model cannot capture market
+  movement.
+- **The Phase 2 model applies only to the premium spacious segment** (388 listings); it should
+  not be applied to the rest of the market.
+- **K-Means silhouette of 0.39** indicates moderate, not sharp, cluster separation — the segments
+  are a useful simplification rather than natural groupings.
