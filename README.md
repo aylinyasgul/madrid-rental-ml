@@ -87,18 +87,21 @@ Features were selected with RFECV, then reduced further by backward elimination 
 | RMSE | €544 | €679 |
 | MAPE | 17.0% | 20.2% |
 
-**Coefficients** (all significant at p < 0.01):
+**Standardised coefficients** (all significant at p < 0.01). Predictors were standardised
+inside the modelling pipeline, so each beta is the change in monthly rent associated with a
+one-standard-deviation increase in that variable — the values are directly comparable to one
+another in magnitude, but are not raw per-m² or per-district euro amounts:
 
-| Variable | Effect on monthly rent |
-|---|---|
-| Size (m²) | **+€732 per additional standardised unit** — by far the dominant driver |
-| District: Salamanca | +€344 |
-| District: Chamartín | +€269 |
-| District: Chamberí | +€205 |
-| District: Retiro | +€185 |
-| District: Centro | +€173 |
-| District: Tetuán | +€144 |
-| District: Moncloa | +€91 |
+| Variable | Beta (€/month per SD) |
+|---|:---:|
+| Size (m²) | **+732** — more than twice any other predictor |
+| District: Salamanca | +344 |
+| District: Chamartín | +269 |
+| District: Chamberí | +205 |
+| District: Retiro | +185 |
+| District: Centro | +173 |
+| District: Tetuán | +144 |
+| District: Moncloa | +91 |
 
 ---
 
@@ -106,9 +109,9 @@ Features were selected with RFECV, then reduced further by backward elimination 
 
 1. **Price premium properties on size first, district second.** Size dominates every other
    variable in the model; district adds a meaningful but secondary premium.
-2. **The district premium is steep and ranked.** Salamanca commands roughly €344/month more than
-   the baseline district, nearly four times Moncloa's premium — useful for both listing
-   valuation and acquisition decisions.
+2. **District premiums are steep and clearly ranked.** Salamanca carries by far the largest
+   location effect, roughly four times Moncloa's — useful for both listing valuation and
+   acquisition decisions, though the ranking is what transfers, not the absolute euro figure.
 3. **Expect ~20% error on any individual premium listing.** The model is suitable for portfolio-
    level valuation and sanity-checking asking prices, not for pricing a single property precisely.
 4. **Model each segment separately.** The segmentation step exists because one price model across
